@@ -51,15 +51,15 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid label{font-size:12px;color:#666;display:block}.form-grid input,.form-grid select{width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:8px}.form-grid .wide{grid-column:1/-1}
 .big-timer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px 26px;margin:8px 0 28px}
 .timer-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.timer-number{font-variant-numeric:tabular-nums;font-size:clamp(28px,5.4vw,58px);font-weight:750;letter-spacing:-.055em;line-height:1.15;margin:13px 0 8px;overflow-wrap:anywhere}
-.timer-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+.timer-number{font-variant-numeric:tabular-nums;font-size:clamp(30px,7vw,78px);font-weight:800;letter-spacing:-.075em;line-height:1.12;margin:18px 0 12px;white-space:nowrap;text-align:center}
+.timer-meta{display:flex;align-items:center;justify-content:center;gap:12px 24px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#26965b;margin-right:7px}
 .page{display:none}.page.visible{display:block}
 .update-card{max-width:760px;margin:12px auto 60px;padding:26px;border:1px solid var(--line);border-radius:14px;background:#fff}.update-date{font-size:11px;letter-spacing:.13em;color:#888;font-weight:700}.update-card h2{font-size:23px;letter-spacing:-.04em;margin:15px 0 8px}.update-card p{color:#666;margin:0;max-width:650px}.n-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:30px 0}
 .n-item{border:1px solid var(--line);border-radius:12px;padding:24px 12px;text-align:center;background:white}
 .n-item strong{display:block;font-size:32px;font-weight:650;letter-spacing:-.05em}.n-item span{font-size:12px;color:#888}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.wrap{padding:0 15px 45px}.hero{padding:48px 0 24px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:18px}.stat span{font-size:10px}.grid{grid-template-columns:1fr}.nav{gap:0}.nav-button{padding:9px 8px;font-size:12px}.brand{font-size:13px}.topnote{display:none}footer{display:block}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.timer-meta{align-items:flex-start;flex-direction:column}.n-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.timer-number{font-size:clamp(24px,7.15vw,38px);letter-spacing:-.085em}.big-timer{padding:25px 10px}.wrap{padding:0 15px 45px}.hero{padding:48px 0 24px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:18px}.stat span{font-size:10px}.grid{grid-template-columns:1fr}.nav{gap:0}.nav-button{padding:9px 8px;font-size:12px}.brand{font-size:13px}.topnote{display:none}footer{display:block}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.timer-meta{align-items:flex-start;flex-direction:column}.n-list{grid-template-columns:repeat(2,1fr)}}
 
 
 .logo-svg{display:block;width:min(760px,100%);height:auto;margin:0 auto 25px}
@@ -219,6 +219,14 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
 <div class="update-date">12 DECEMBER 2026 · OFFICIAL LAUNCH 🚀</div>
 <h2>NUM.ERA has officially launched.</h2>
 <p>🌍 NUM.ERA has officially been launched on 12 December 2026. Welcome to a project dedicated to exploring numbers, mathematics and the Universe.</p>
+</article>
+<article class="update-card">
+<div class="update-date">14 DECEMBER 2026 · VERSION 0.2 ALPHA ✨</div>
+<h2>A new visual identity for NUM.ERA.</h2>
+<p>🎨 Introduced a cleaner, more minimalist design across the website, with generous whitespace and a refined typographic style.<br>
+⏱️ Enlarged the Big Bang counter while keeping the full number on a single line, including on mobile screens.<br>
+📐 Refined the clock layout and its supporting information for a more balanced presentation.<br>
+🔢 Redesigned number pages as collectible-style fact cards, with a large central number and properties separated by fine lines instead of bulky boxes.</p>
 </article>
 <article class="update-card">
 <div class="update-date">13 DECEMBER 2026 · VERSION 0.1 ALPHA ✨</div>
