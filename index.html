@@ -120,7 +120,7 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
 .profile-fact-label{font-size:14px;letter-spacing:-.01em;text-transform:none;color:#555;font-weight:450}
 .profile-fact-value{font-size:15px;font-weight:650;text-align:right}
 .profile-fact.history-fact{grid-template-columns:1fr;gap:8px}
-.profile-fact.history-fact .profile-fact-value{text-align:left;font-weight:450;line-height:1.7}
+.profile-fact.history-fact .profile-fact-value{text-align:left;font-weight:450;font-size:18px;line-height:1.8}
 .back-to-n{display:block;margin:28px auto 48px;padding:8px 0;border:0;border-radius:0;background:transparent;color:#777;font-size:12px}
 .back-to-n:hover{color:#111}
 @media(max-width:600px){
@@ -133,6 +133,7 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
   .profile-fact{grid-template-columns:1fr auto;gap:10px;padding:13px 0}
   .profile-fact-label{font-size:13px}
   .profile-fact-value{font-size:13px}
+  .profile-fact.history-fact .profile-fact-value{font-size:16px;line-height:1.75}
   .number-card{padding:18px 4px 20px}
 }
 
@@ -442,12 +443,13 @@ function showNumber(value, setName){
   document.getElementById("numberCardSet").textContent=symbol;
   document.getElementById("profileNumber").textContent=String(value).replace("-", "−");
   document.getElementById("profileWord").textContent=item.word;
-  const historyFact=item.history?`<div class="profile-fact history-fact"><div class="profile-fact-label">History of zero</div><div class="profile-fact-value">${escapeHTML(item.history).replace(/\n\n/g,"<br><br>")}</div></div>`:"";
+  const zeroExtras=key==="0"?`<div class="profile-fact history-fact"><div class="profile-fact-label">Fun facts</div><div class="profile-fact-value"><ul><li>Zero is the only digit that does not change a number when added to it: 5 + 0 = 5.</li><li>Zero is both an even number and an integer.</li><li>In the binary system used by computers, only two digits exist: 0 and 1.</li><li>The word “zero” comes from the Arabic <em>sifr</em>, meaning “empty”.</li></ul></div></div><div class="profile-fact history-fact"><div class="profile-fact-label">Mathematical rules of zero</div><div class="profile-fact-value"><ul><li><strong>Addition:</strong> adding zero to a number does not change its value. Example: 8 + 0 = 8.</li><li><strong>Subtraction:</strong> subtracting zero does not change the number. Example: 8 − 0 = 8.</li><li><strong>Multiplication:</strong> multiplying a number by zero always gives zero. Example: 8 × 0 = 0.</li><li><strong>Division:</strong> dividing zero by a non-zero number gives zero. Example: 0 ÷ 8 = 0.</li><li><strong>Division by zero:</strong> dividing a number by zero is impossible; the operation is undefined in mathematics.</li><li><strong>Power:</strong> zero raised to a strictly positive power is always zero. Example: 0³ = 0.</li><li><strong>Zero exponent:</strong> any non-zero number raised to the power of zero equals 1. Example: 8⁰ = 1.</li><li><strong>Parity:</strong> zero is even because it is divisible by 2 with no remainder.</li><li><strong>Place value:</strong> adding a zero to the right of a whole number multiplies it by 10. Example: 8 becomes 80.</li></ul></div></div>`:"";
+  const historyFact=item.history?`<div class="profile-fact history-fact"><div class="profile-fact-label">Story</div><div class="profile-fact-value">${escapeHTML(item.history).replace(/\n\n/g,"<br><br>")}</div></div>`:"";
   document.getElementById("naturalNumberFacts").innerHTML=`
     <div class="profile-fact"><div class="profile-fact-label">${setName==="d"?"Decimal notation":"Scientific notation"}</div><div class="profile-fact-value">${escapeHTML(item.scientific)}</div></div>
     <div class="profile-fact"><div class="profile-fact-label">${setName==="d"?"Fraction":"Prime factorization"}</div><div class="profile-fact-value">${escapeHTML(item.prime)}</div></div>
     <div class="profile-fact"><div class="profile-fact-label">Parity</div><div class="profile-fact-value">${escapeHTML(item.parity)}</div></div>
-    ${historyFact}`;
+    ${historyFact}${zeroExtras}`;
   showPage("numberDetail");
 }
 document.addEventListener("click",event=>{
