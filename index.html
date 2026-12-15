@@ -119,6 +119,8 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
 .profile-fact{grid-template-columns:1fr auto;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
 .profile-fact-label{font-size:14px;letter-spacing:-.01em;text-transform:none;color:#555;font-weight:450}
 .profile-fact-value{font-size:15px;font-weight:650;text-align:right}
+.profile-fact.history-fact{grid-template-columns:1fr;gap:8px}
+.profile-fact.history-fact .profile-fact-value{text-align:left;font-weight:450;line-height:1.7}
 .back-to-n{display:block;margin:28px auto 48px;padding:8px 0;border:0;border-radius:0;background:transparent;color:#777;font-size:12px}
 .back-to-n:hover{color:#111}
 @media(max-width:600px){
@@ -153,6 +155,7 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
       <div class="nav-menu" id="numbersMenu">
         <button data-page="nset">N — Natural numbers</button>
         <button data-page="zset">Z — Integers</button>
+        <button data-page="dset">D — Decimal numbers</button>
         <button data-page="collection">Collection</button>
       </div>
     </div>
@@ -272,6 +275,10 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px
 <button class="number-link" type="button" data-number="-9" data-set="z">-9</button>
 <button class="number-link" type="button" data-number="-10" data-set="z">-10</button>
 </div></section>
+<section class="page" id="dsetPage">
+<div class="hero"><div class="eyebrow">NUMBER SETS</div><h1 class="page-title">D</h1><p>The set of decimal numbers. Select a number to explore its properties.</p></div>
+<div class="number-list" id="decimalNumberList" aria-label="Decimal numbers from 1.1 to 9.9"></div>
+</section>
 <section class="page" id="numberDetailPage">
 <article class="number-profile" aria-label="Number properties">
 <div class="profile-heading"><span id="numberDetailSet">NO. 001 · NATURAL NUMBERS</span><span id="numberCardSet">ℕ</span></div>
@@ -363,7 +370,7 @@ function toggleMenu(buttonId,menuId){
 }
 function showPage(name){
   document.querySelectorAll(".page").forEach(page=>page.classList.remove("visible"));
-  const target={home:"homePage",clock:"clockPage",collection:"collectionPage",nset:"nsetPage",numberDetail:"numberDetailPage",zset:"zsetPage",settings:"settingsPage",updates:"updatesPage"}[name];
+  const target={home:"homePage",clock:"clockPage",collection:"collectionPage",nset:"nsetPage",numberDetail:"numberDetailPage",zset:"zsetPage",dset:"dsetPage",settings:"settingsPage",updates:"updatesPage"}[name];
   document.getElementById(target).classList.add("visible");
   closeMenus();window.scrollTo({top:0,behavior:"smooth"});
   document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("current",b.dataset.page===name));
@@ -380,7 +387,7 @@ document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click"
 
 
 const numberData = {
-  "0":{word:"Zero",scientific:"0",prime:"No prime factorization (0 is divisible by every non-zero integer).",parity:"Even"},
+  "0":{word:"Zero",scientific:"0",prime:"No prime factorization (0 is divisible by every non-zero integer).",parity:"Even",history:"Today, zero (0) is one of the most important digits in mathematics, but its invention required several centuries of development. In Antiquity, the Egyptians and Romans had no true symbol for representing the absence of a quantity. The Babylonians, however, used a sign to indicate an empty place in their numbers.\n\nIn India, during the first centuries of our era, zero began to take shape as a true number. In the 7th century, the mathematician Brahmagupta established rules for performing calculations with zero. This discovery was a major mathematical revolution.\n\nFrom the 8th century onwards, Arab mathematicians adopted and developed this system. Zero then gradually spread through Europe, notably thanks to the Italian mathematician Fibonacci, who introduced the Hindu-Arabic numerals in his book Liber Abaci, published in 1202.\n\nZero has two essential functions: representing an absence of quantity and indicating an empty place in a number. It makes it possible to distinguish 5, 50, 500 and 5,000.\n\nToday, zero is indispensable in mathematics, physics and computer science, particularly in the binary system used by computers. What once simply represented emptiness has become one of the most important inventions in the history of science."},
   "1":{word:"One",scientific:"1 × 10⁰",prime:"No prime factors (1 is neither prime nor composite).",parity:"Odd"},
   "2":{word:"Two",scientific:"2 × 10⁰",prime:"2",parity:"Even"},
   "3":{word:"Three",scientific:"3 × 10⁰",prime:"3",parity:"Odd"},
@@ -402,27 +409,52 @@ const numberData = {
   "-9":{word:"Minus nine",scientific:"−9 × 10⁰",prime:"−1 × 3²",parity:"Odd"},
   "-10":{word:"Minus ten",scientific:"−1 × 10¹",prime:"−1 × 2 × 5",parity:"Even"}
 };
+
+// D contains the decimal numbers from 1.1 through 9.9, in steps of 0.1.
+const decimalNumberList = document.getElementById("decimalNumberList");
+for(let tenths=11;tenths<=99;tenths++){
+  const value=(tenths/10).toFixed(1);
+  const button=document.createElement("button");
+  button.className="number-link";
+  button.type="button";
+  button.dataset.number=value;
+  button.dataset.set="d";
+  button.textContent=value;
+  decimalNumberList.appendChild(button);
+}
+
 let previousNumberSet = "n";
 function showNumber(value, setName){
-  const item=numberData[String(value)];
+  const key=String(value);
+  let item=numberData[key];
+  if(setName==="d"){
+    let numerator=Math.round(Number(value)*10), denominator=10;
+    let a=numerator, b=denominator;
+    while(b){const remainder=a%b;a=b;b=remainder;}
+    numerator/=a; denominator/=a;
+    item={word:"Decimal number",scientific:key,prime:denominator===1?String(numerator):numerator+"/"+denominator,parity:"Not defined for non-integer numbers"};
+  }
   if(!item)return;
   previousNumberSet=setName;
-  const symbol=setName==="z"?"ℤ":"ℕ";
-  document.getElementById("numberDetailSet").textContent="NO. "+String(Math.abs(Number(value))).padStart(3,"0")+" · "+(setName==="z"?"INTEGER NUMBERS":"NATURAL NUMBERS");
+  const symbol=setName==="z"?"ℤ":setName==="d"?"D":"ℕ";
+  const setLabel=setName==="z"?"INTEGER NUMBERS":setName==="d"?"DECIMAL NUMBERS":"NATURAL NUMBERS";
+  document.getElementById("numberDetailSet").textContent="NO. "+(setName==="d"?key:String(Math.abs(Number(value))).padStart(3,"0"))+" · "+setLabel;
   document.getElementById("numberCardSet").textContent=symbol;
   document.getElementById("profileNumber").textContent=String(value).replace("-", "−");
   document.getElementById("profileWord").textContent=item.word;
+  const historyFact=item.history?`<div class="profile-fact history-fact"><div class="profile-fact-label">History of zero</div><div class="profile-fact-value">${escapeHTML(item.history).replace(/\n\n/g,"<br><br>")}</div></div>`:"";
   document.getElementById("naturalNumberFacts").innerHTML=`
-    <div class="profile-fact"><div class="profile-fact-label">Scientific notation</div><div class="profile-fact-value">${item.scientific}</div></div>
-    <div class="profile-fact"><div class="profile-fact-label">Prime factorization</div><div class="profile-fact-value">${item.prime}</div></div>
-    <div class="profile-fact"><div class="profile-fact-label">Parity</div><div class="profile-fact-value">${item.parity}</div></div>`;
+    <div class="profile-fact"><div class="profile-fact-label">${setName==="d"?"Decimal notation":"Scientific notation"}</div><div class="profile-fact-value">${escapeHTML(item.scientific)}</div></div>
+    <div class="profile-fact"><div class="profile-fact-label">${setName==="d"?"Fraction":"Prime factorization"}</div><div class="profile-fact-value">${escapeHTML(item.prime)}</div></div>
+    <div class="profile-fact"><div class="profile-fact-label">Parity</div><div class="profile-fact-value">${escapeHTML(item.parity)}</div></div>
+    ${historyFact}`;
   showPage("numberDetail");
 }
 document.addEventListener("click",event=>{
   const numberButton=event.target.closest("[data-number]");
   if(numberButton) showNumber(numberButton.dataset.number, numberButton.dataset.set);
 });
-document.getElementById("backToNumberSet").addEventListener("click",()=>showPage(previousNumberSet==="z"?"zset":"nset"));
+document.getElementById("backToNumberSet").addEventListener("click",()=>showPage(previousNumberSet==="z"?"zset":previousNumberSet==="d"?"dset":"nset"));
 
 document.addEventListener("click",e=>{if(!e.target.closest(".nav-group"))closeMenus();});
 
